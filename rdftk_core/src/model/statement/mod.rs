@@ -1,36 +1,36 @@
 /*!
-* This module provides types for the RDF Statement (triple) concept.
-*
-* 1. A **statement** comprises a subject, a predicate, and an object.
-* 1. A **subject** may be a blank (unnamed) node, an IRI (named node), or a statement reference
-*    according to RDF-star.
-* 1. A **predicate** is an IRI.
-* 1. An **object** may be a blank (unnamed) node, an IRI (named node), a literal value, or a statement
-*    reference according to RDF-star.
-* 1. A **literal** has a string-like *lexical form* and may have an asserted data type or a language
-*    identifier.
-*
-* # Example
-*
-*
-* ```rust
-* use rdftk_core::model::statement::{Statement, StatementList, ObjectNode};
-* use rdftk_iri::IRI;
-* use std::rc::Rc;
-* use std::str::FromStr;use rdftk_core::simple::statement::statement_factory;use rdftk_core::simple::literal::literal_factory;
-*
-* let factory = statement_factory();
-* let mut statements: StatementList = Default::default();
-*
-* statements.push(factory.statement(
-*     factory.named_subject(IRI::from_str("http://en.wikipedia.org/wiki/Tony_Benn").unwrap().into()),
-*     IRI::from_str("http://purl.org/dc/elements/1.1/title").unwrap().into(),
-*     factory.literal_object(literal_factory().literal("Tony Benn")),
-* ).unwrap());
-* ```
-*
-*
-*/
+ * This module provides types for the RDF Statement (triple) concept.
+ *
+ * 1. A **statement** comprises a subject, a predicate, and an object.
+ * 1. A **subject** may be a blank (unnamed) node, an IRI (named node), or a statement reference
+ *    according to RDF-star.
+ * 1. A **predicate** is an IRI.
+ * 1. An **object** may be a blank (unnamed) node, an IRI (named node), a literal value, or a statement
+ *    reference according to RDF-star.
+ * 1. A **literal** has a string-like *lexical form* and may have an asserted data type or a language
+ *    identifier.
+ *
+ * # Example
+ *
+ *
+ * ```rust
+ * use rdftk_core::model::statement::{Statement, StatementList, ObjectNode};
+ * use rdftk_iri::IRI;
+ * use std::rc::Rc;
+ * use std::str::FromStr;use rdftk_core::simple::statement::statement_factory;use rdftk_core::simple::literal::literal_factory;
+ *
+ * let factory = statement_factory();
+ * let mut statements: StatementList = Default::default();
+ *
+ * statements.push(factory.statement(
+ *     factory.named_subject(IRI::from_str("http://en.wikipedia.org/wiki/Tony_Benn").unwrap().into()),
+ *     IRI::from_str("http://purl.org/dc/elements/1.1/title").unwrap().into(),
+ *     factory.literal_object(literal_factory().literal("Tony Benn")),
+ * ).unwrap());
+ * ```
+ *
+ *
+ */
 
 #![allow(clippy::module_name_repetitions)]
 

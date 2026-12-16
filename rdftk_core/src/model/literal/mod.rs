@@ -1,45 +1,45 @@
 /*!
-* The `Literal` type used in the object component of a statement. Literal values are always strings,
-* although an optional data type can be provided to allow consumers to convert from string
-* lexical forms.
-*
-* Note that duration values can be provided using `std::time::Duration`, however the
-* [chrono](https://crates.io/crates/chrono) crate's `chrono::Duration` may also be used. This
-* additional dependency also allows for correct formatting of duration lexical forms by converting
-* all standard duration values to chrono durations which support the correct `to_string` form.
-*
-* # Example
-*
-* ```rust
-* use rdftk_core::model::literal::{Literal, DataType};
-* use rdftk_core::simple::literal::literal_factory;
-* use std::time::Duration;
-*
-* let factory = literal_factory();
-*
-* let string_literal = factory.literal("string value");
-* assert_eq!(string_literal.lexical_form(), "string value");
-* assert_eq!(string_literal.data_type(), None);
-*
-* let string_literal = factory.with_language_str("string value", "en-US").unwrap();
-* assert_eq!(string_literal.language().unwrap().to_string(), "en-US".to_string());
-* assert_eq!(string_literal.data_type(), None);
-*
-* let typed_string_literal = factory.string("string value");
-* assert_eq!(typed_string_literal.data_type(), Some(&DataType::String));
-*
-* let long_literal = factory.with_data_type("212", DataType::Long);
-* assert_eq!(long_literal.data_type(), Some(&DataType::Long));
-*
-* let long_literal = factory.unsigned_long(212);
-* assert_eq!(long_literal.lexical_form(), "212");
-*
-* let duration_literal = factory.duration(Duration::from_secs(63542));
-* assert_eq!(duration_literal.lexical_form(), "PT63542S");
-* assert_eq!(duration_literal.data_type(), Some(&DataType::Duration));
-* ```
-*
-*/
+ * The `Literal` type used in the object component of a statement. Literal values are always strings,
+ * although an optional data type can be provided to allow consumers to convert from string
+ * lexical forms.
+ *
+ * Note that duration values can be provided using `std::time::Duration`, however the
+ * [chrono](https://crates.io/crates/chrono) crate's `chrono::Duration` may also be used. This
+ * additional dependency also allows for correct formatting of duration lexical forms by converting
+ * all standard duration values to chrono durations which support the correct `to_string` form.
+ *
+ * # Example
+ *
+ * ```rust
+ * use rdftk_core::model::literal::{Literal, DataType};
+ * use rdftk_core::simple::literal::literal_factory;
+ * use std::time::Duration;
+ *
+ * let factory = literal_factory();
+ *
+ * let string_literal = factory.literal("string value");
+ * assert_eq!(string_literal.lexical_form(), "string value");
+ * assert_eq!(string_literal.data_type(), None);
+ *
+ * let string_literal = factory.with_language_str("string value", "en-US").unwrap();
+ * assert_eq!(string_literal.language().unwrap().to_string(), "en-US".to_string());
+ * assert_eq!(string_literal.data_type(), None);
+ *
+ * let typed_string_literal = factory.string("string value");
+ * assert_eq!(typed_string_literal.data_type(), Some(&DataType::String));
+ *
+ * let long_literal = factory.with_data_type("212", DataType::Long);
+ * assert_eq!(long_literal.data_type(), Some(&DataType::Long));
+ *
+ * let long_literal = factory.unsigned_long(212);
+ * assert_eq!(long_literal.lexical_form(), "212");
+ *
+ * let duration_literal = factory.duration(Duration::from_secs(63542));
+ * assert_eq!(duration_literal.lexical_form(), "PT63542S");
+ * assert_eq!(duration_literal.data_type(), Some(&DataType::Duration));
+ * ```
+ *
+ */
 
 use crate::model::Equiv;
 use std::fmt::{Debug, Display, Formatter};
